@@ -243,6 +243,10 @@
   .discuss-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); flex-wrap: wrap; margin-bottom: var(--space-16); }
   .cat-select { font-size: var(--text-xs); font-weight: 600; padding: var(--space-8) var(--space-12); border: var(--hairline); background: var(--surface); color: var(--gray-700); border-radius: var(--radius); cursor: pointer; font-family: var(--sans); }
   .comment-box .cat-select { max-width: 160px; }
+  .art-getty { position: relative; height: 0; overflow: hidden; border-radius: var(--radius); background: var(--gray-100); }
+  .art-getty iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+  .art-getty-ph { border: 1px dashed var(--gray-300); border-radius: var(--radius); padding: var(--space-24); text-align: center; font-size: var(--text-sm); color: var(--gray-500); background: var(--bg); }
+  .art-getty-ph a { display: block; margin-top: var(--space-8); color: var(--accent); font-weight: 600; }
   footer .founded { font-size: var(--text-sm); color: var(--gray-700); margin-bottom: var(--space-8); }
   footer .founded strong { color: var(--accent); }
   .rum-outcome { display: block; margin-top: var(--space-8); font-size: var(--text-sm); color: var(--gray-700); }
@@ -938,6 +942,7 @@ function articleBlockHTML(block){
   if(block.type==='quote')     return '<blockquote class="art-quote"><p>'+(block.text||'')+'</p>'+(block.cite?'<cite>'+block.cite+'</cite>':'')+'</blockquote>';
   if(block.type==='image')     return articleImageHTML(block);
   if(block.type==='tweet')     return articleTweetHTML(block);
+  if(block.type==='getty')     return articleGettyHTML(block);
   return '';
 }
 function articleBodyHTML(n){
@@ -971,6 +976,41 @@ function articleImageHTML(block){
    fallback: if widgets.js is blocked or the post is gone, the blockquote is
    never upgraded and the reader sees a plain "View this post on X" link
    instead of a broken embed box. */
+/* getty block — a Getty Images photo shown through Getty's own embed player.
+   Getty's licence does not let us copy the file into the repo or hotlink it,
+   but their embed is free for editorial use, and it serves the image from
+   Getty with the credit and link they require.
+
+   The embed URL cannot be built from a photo's page id alone: it carries a
+   signed token that only Getty issues. Get it from the photo's own page via
+   the "Embed" button ("</>" ), which hands over an <iframe src="..."> — paste
+   that src here as `src`.
+
+     {type:"getty",src:"https://embed.gettyimages.com/embed/<id>?et=...&sig=...",
+      w:594,h:396,caption:"...",credit:"Mike Hewitt / Getty Images"}
+
+   Without a src the block renders a labelled placeholder rather than an empty
+   frame, so an un-finished embed is obvious on the page instead of silent. */
+function articleGettyHTML(block){
+  var cap=articleCaptionHTML({caption:block.caption,credit:block.credit});
+  if(!block.src){
+    return '<figure class="art-fig art-getty-todo">'+
+      '<div class="art-getty-ph">Getty embed slot &mdash; paste the iframe src from the photo\'s Embed button'+
+        (block.page?'<a href="'+block.page+'" target="_blank" rel="noopener noreferrer">Open the photo on Getty &rarr;</a>':'')+
+      '</div>'+
+      (cap?'<figcaption class="art-cap">'+cap+'</figcaption>':'')+
+    '</figure>';
+  }
+  /* Aspect ratio is held by the wrapper so the frame does not jump as it loads. */
+  var w=block.w||594, h=block.h||396;
+  return '<figure class="art-fig">'+
+    '<div class="art-getty" style="padding-bottom:'+((h/w)*100).toFixed(2)+'%">'+
+      '<iframe src="'+block.src+'" scrolling="no" frameborder="0" loading="lazy" '+
+        'allowfullscreen title="'+escapeHtml(block.caption||'Getty Images photo')+'"></iframe>'+
+    '</div>'+
+    (cap?'<figcaption class="art-cap">'+cap+'</figcaption>':'')+
+  '</figure>';
+}
 function articleTweetHTML(block){
   var url=block.url||'';
   return '<div class="art-tweet embed-live" data-embed-type="twitter" onclick="event.stopPropagation()">'+
@@ -989,16 +1029,18 @@ var news=[
     src:"LiveScore",when:"29 Nov",
     url:"https://www.livescore.com/en/news/football/team/chelsea/daily/sunday-chelsea-daily-news-20261129/",
     slug:"board-backs-alonso",date:"2026-11-29",
-    photo:"https://upload.wikimedia.org/wikipedia/commons/8/80/Xabi_Alonso_48609.jpg",
-    photoSrc:"https://commons.wikimedia.org/wiki/File:Xabi_Alonso_48609.jpg",
-    photoBy:"Vladimir Mayorov",photoLic:"CC BY-SA 3.0",photoLicUrl:"https://creativecommons.org/licenses/by-sa/3.0",
-    photoCaption:"Xabi Alonso, who has lost six of his 12 league games as Chelsea manager, pictured earlier in his career.",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Xabi_Alonso_Real_Sociedad_B.jpg/1920px-Xabi_Alonso_Real_Sociedad_B.jpg",
+    photoSrc:"https://commons.wikimedia.org/wiki/File:Xabi_Alonso_Real_Sociedad_B.jpg",
+    photoBy:"Giovanni Batista Rodriguez",photoLic:"CC BY-SA 2.0",photoLicUrl:"https://creativecommons.org/licenses/by-sa/2.0",
+    photoCaption:"Xabi Alonso, who has lost six of his 12 league games as Chelsea manager, pictured while coaching Real Sociedad B in 2021.",
     photoAttribution:true,photoPos:"center 25%",heroPosition:"center 25%",
     body:[
       {type:"paragraph",text:"Chelsea's board is still backing Xabi Alonso after the defeats to Leeds and Nottingham Forest. He has now lost six of his 12 league matches in charge."},
       {type:"paragraph",text:"Chelsea are eighth with 16 points from 12 games. They have lost three league matches in November, the first time that has happened since 1993."},
       {type:"paragraph",text:"Former Chelsea midfielder Geremi said Alonso should be given two to four years to build the squad."},
-      {type:"paragraph",text:"Chelsea are at home to Crystal Palace on Wednesday 2 December."}
+      {type:"paragraph",text:"Chelsea are at home to Crystal Palace on Wednesday 2 December."},
+      {type:"getty",page:"https://www.gettyimages.com/detail/news-photo/xabi-alonso-head-coach-of-chelsea-looks-dejected-after-the-news-photo/2304126960",
+       caption:"Xabi Alonso looks dejected after the Nottingham Forest defeat.",credit:"Getty Images"}
     ]
   },
   {
