@@ -956,7 +956,7 @@ function articleCaptionHTML(o){
   if(o.credit){
     var attr='Photo by '+o.credit;
     if(o.lic) attr+=', licensed under '+(o.licUrl?'<a href="'+o.licUrl+'" target="_blank" rel="noopener noreferrer">'+o.lic+'</a>':o.lic);
-    if(o.srcUrl) attr+=', via <a href="'+o.srcUrl+'" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>';
+    if(o.srcUrl) attr+=', via <a href="'+o.srcUrl+'" target="_blank" rel="noopener noreferrer">'+(o.srcLabel||'Wikimedia Commons')+'</a>';
     attr+='.';
     bits.push('<span class="art-cap-credit">'+attr+'</span>');
   }
@@ -1029,18 +1029,19 @@ var news=[
     src:"LiveScore",when:"29 Nov",
     url:"https://www.livescore.com/en/news/football/team/chelsea/daily/sunday-chelsea-daily-news-20261129/",
     slug:"board-backs-alonso",date:"2026-11-29",
-    photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Xabi_Alonso_Real_Sociedad_B.jpg/1920px-Xabi_Alonso_Real_Sociedad_B.jpg",
-    photoSrc:"https://commons.wikimedia.org/wiki/File:Xabi_Alonso_Real_Sociedad_B.jpg",
-    photoBy:"Giovanni Batista Rodriguez",photoLic:"CC BY-SA 2.0",photoLicUrl:"https://creativecommons.org/licenses/by-sa/2.0",
-    photoCaption:"Xabi Alonso, who has lost six of his 12 league games as Chelsea manager, pictured while coaching Real Sociedad B in 2021.",
-    photoAttribution:true,photoPos:"center 25%",heroPosition:"center 25%",
+    /* Agency photo, so no Creative Commons licence is claimed: photoLic is left
+       off and photoAttributionHTML renders a plain "Photo by" line. */
+    photo:"images/players/xabi-alonso-forest.jpg",
+    photoSrc:"https://www.forbes.com/sites/grahamruthven/2026/11/29/how-much-pressure-is-xabi-alonso-under-as-chelsea-manager/",
+    photoSrcLabel:"Forbes",
+    photoBy:"Getty Images",
+    photoCaption:"Xabi Alonso after the defeat at Nottingham Forest, Chelsea's third league loss in a row.",
+    photoAttribution:true,photoPos:"center 30%",heroPosition:"center 30%",
     body:[
       {type:"paragraph",text:"Chelsea's board is still backing Xabi Alonso after the defeats to Leeds and Nottingham Forest. He has now lost six of his 12 league matches in charge."},
       {type:"paragraph",text:"Chelsea are eighth with 16 points from 12 games. They have lost three league matches in November, the first time that has happened since 1993."},
       {type:"paragraph",text:"Former Chelsea midfielder Geremi said Alonso should be given two to four years to build the squad."},
-      {type:"paragraph",text:"Chelsea are at home to Crystal Palace on Wednesday 2 December."},
-      {type:"getty",page:"https://www.gettyimages.com/detail/news-photo/xabi-alonso-head-coach-of-chelsea-looks-dejected-after-the-news-photo/2304126960",
-       caption:"Xabi Alonso looks dejected after the Nottingham Forest defeat.",credit:"Getty Images"}
+      {type:"paragraph",text:"Chelsea are at home to Crystal Palace on Wednesday 2 December."}
     ]
   },
   {
@@ -1918,7 +1919,7 @@ var NEWS_BY_SLUG={};
 /* Build a full editorial article page for one news item. */
 function articleHTML(n){
   var showHero=!!n.photo;
-  var heroCap=showHero?articleCaptionHTML({caption:n.photoCaption,credit:n.photoBy,lic:n.photoLic,licUrl:n.photoLicUrl,srcUrl:n.photoSrc}):'';
+  var heroCap=showHero?articleCaptionHTML({caption:n.photoCaption,credit:n.photoBy,lic:n.photoLic,licUrl:n.photoLicUrl,srcUrl:n.photoSrc,srcLabel:n.photoSrcLabel}):'';
   var heroPos=n.heroPosition||'center 25%';
   /* Absolute asset path: at /article/<slug> a relative "images/.." resolves to
      /article/images/.. and the SPA rewrite serves index.html → broken image. */
@@ -2891,7 +2892,10 @@ function photoAttributionHTML(p){
     var licUrl=p.photoLicUrl||'https://creativecommons.org/licenses/by-sa/4.0/deed.en';
     s+=', licensed under <a href="'+licUrl+'" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">'+p.photoLic+'</a>';
   }
-  if(p.photoSrc) s+=', via <a href="'+p.photoSrc+'" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Wikimedia Commons</a>';
+  /* photoSrcLabel names where the link goes. It defaults to Wikimedia Commons
+     because that is where almost every photo here comes from, but an agency
+     photo must not be labelled as a Commons file. */
+  if(p.photoSrc) s+=', via <a href="'+p.photoSrc+'" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">'+(p.photoSrcLabel||'Wikimedia Commons')+'</a>';
   return '<div class="photo-attribution">'+s+'.'+(p.photoModified?' Modified.':'')+'</div>';
 }
 
