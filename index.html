@@ -243,6 +243,12 @@
   .discuss-toolbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); flex-wrap: wrap; margin-bottom: var(--space-16); }
   .cat-select { font-size: var(--text-xs); font-weight: 600; padding: var(--space-8) var(--space-12); border: var(--hairline); background: var(--surface); color: var(--gray-700); border-radius: var(--radius); cursor: pointer; font-family: var(--sans); }
   .comment-box .cat-select { max-width: 160px; }
+  .art-opinion { border-left: 3px solid var(--accent); background: var(--accent-tint); border-radius: var(--radius); padding: var(--space-20) var(--space-24); margin: var(--space-32) 0; }
+  .art-op-head { display: flex; align-items: center; gap: var(--space-8); margin-bottom: var(--space-12); }
+  .art-op-tag { font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--surface); background: var(--accent); padding: 2px var(--space-8); border-radius: var(--radius); }
+  .art-op-by { font-size: var(--text-xs); font-weight: 600; color: var(--gray-700); }
+  .art-op-p { font-size: var(--text-base); line-height: 1.65; color: var(--ink); max-width: 65ch; }
+  .art-op-p + .art-op-p { margin-top: var(--space-16); }
   .art-getty { position: relative; height: 0; overflow: hidden; border-radius: var(--radius); background: var(--gray-100); }
   .art-getty iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
   .art-getty-ph { border: 1px dashed var(--gray-300); border-radius: var(--radius); padding: var(--space-24); text-align: center; font-size: var(--text-sm); color: var(--gray-500); background: var(--bg); }
@@ -943,6 +949,7 @@ function articleBlockHTML(block){
   if(block.type==='image')     return articleImageHTML(block);
   if(block.type==='tweet')     return articleTweetHTML(block);
   if(block.type==='getty')     return articleGettyHTML(block);
+  if(block.type==='opinion')   return articleOpinionHTML(block);
   return '';
 }
 function articleBodyHTML(n){
@@ -976,6 +983,22 @@ function articleImageHTML(block){
    fallback: if widgets.js is blocked or the post is gone, the blockquote is
    never upgraded and the reader sees a plain "View this post on X" link
    instead of a broken embed box. */
+/* opinion block — a signed personal view, deliberately framed so a reader can
+   tell at a glance that it is not part of the reporting above it. The site
+   summarises other outlets in its own words everywhere else, so anything
+   written in the first person needs a name against it.
+
+     {type:"opinion",by:"Ishaan Haider",paras:["...","..."]}
+
+   `paras` keeps the author's own wording; nothing here rewrites it. */
+function articleOpinionHTML(block){
+  var paras=block.paras||(block.text?[block.text]:[]);
+  return '<aside class="art-opinion">'+
+    '<div class="art-op-head"><span class="art-op-tag">Opinion</span>'+
+      '<span class="art-op-by">'+escapeHtml(block.by||'The Chelsea Zone')+'</span></div>'+
+    paras.map(function(t){ return '<p class="art-op-p">'+t+'</p>'; }).join('')+
+  '</aside>';
+}
 /* getty block — a Getty Images photo shown through Getty's own embed player.
    Getty's licence does not let us copy the file into the repo or hotlink it,
    but their embed is free for editorial use, and it serves the image from
@@ -1041,7 +1064,11 @@ var news=[
       {type:"paragraph",text:"Chelsea's board is still backing Xabi Alonso after the defeats to Leeds and Nottingham Forest. He has now lost six of his 12 league matches in charge."},
       {type:"paragraph",text:"Chelsea are eighth with 16 points from 12 games. They have lost three league matches in November, the first time that has happened since 1993."},
       {type:"paragraph",text:"Former Chelsea midfielder Geremi said Alonso should be given two to four years to build the squad."},
-      {type:"paragraph",text:"Chelsea are at home to Crystal Palace on Wednesday 2 December."}
+      {type:"paragraph",text:"Chelsea are at home to Crystal Palace on Wednesday 2 December."},
+      {type:"opinion",by:"Ishaan Haider",paras:[
+        "I am starting to get a little frustrated with Xabi. Caicedo at center back, Emegha not starting after scoring vs. Leeds and looking like the only player that cared, and no Est\u00eav\u00e3o all confused me. These decisions were simple, and almost obvious, and he was unable to make them. Emegha came on and scored twice, more than Welbeck has scored all season in the Premier League.",
+        "I will back him, and continue to do so, but I can see why fans are frustrated with his pre-game and in game management. I mean really, no Est\u00eav\u00e3o when we are down in the second half? Anyway, praying that Jo\u00e3o and Maxence can come back soon to fix this mess."
+      ]}
     ]
   },
   {
