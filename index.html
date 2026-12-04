@@ -1046,6 +1046,52 @@ function articleTweetHTML(block){
 /* ── News ── */
 var news=[
   {
+    cat:"News",cc:"",init:"TN",
+    h:"Alonso hints Est\u00eav\u00e3o is close to a start against Liverpool",
+    p:"Alonso said Est\u00eav\u00e3o is \u201cgetting closer and closer\u201d to starting after his winner against Palace. Liverpool are at Stamford Bridge on Saturday.",
+    src:"Sports Mole",when:"4 Dec",
+    url:"https://www.sportsmole.co.uk/football/chelsea/news/will-estevao-start-against-liverpool-alonso-gives-major-hint-over-chelsea-starlet_610533.html",
+    slug:"estevao-closer-to-a-start",date:"2026-12-04",
+    photo:"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Estevao-Palmeiras-Liverpool-abr24.jpg/1920px-Estevao-Palmeiras-Liverpool-abr24.jpg",
+    photoSrc:"https://commons.wikimedia.org/wiki/File:Estevao-Palmeiras-Liverpool-abr24.jpg",
+    photoBy:"Sepguilherme",photoLic:"CC BY-SA 4.0",photoLicUrl:"https://creativecommons.org/licenses/by-sa/4.0",
+    photoCaption:"Est\u00eav\u00e3o, pictured playing for Palmeiras in 2024, is close to a first league start since his winner against Crystal Palace.",
+    photoAttribution:true,photoPos:"center 25%",heroPosition:"center 25%",
+    body:[
+      {type:"paragraph",text:"Chelsea are at home to Liverpool on Saturday 5 December, kicking off at 12.30pm."},
+      {type:"paragraph",text:"Asked whether Est\u00eav\u00e3o would start, Xabi Alonso did not confirm it but said: \u201cHe\u2019s getting closer and closer and he\u2019s getting more minutes.\u201d He also said: \u201cEste with his qualities, with the momentum where he is, he is very important.\u201d"},
+      {type:"paragraph",text:"Starting him would mean leaving out one of Morgan Rogers, Cole Palmer or Pedro Neto. Alonso also has to decide whether to use Mois\u00e9s Caicedo in defence or in midfield."},
+      {type:"heading",text:"Fitness"},
+      {type:"paragraph",text:"Alonso was due to give an update on Jo\u00e3o Pedro on Friday. Emmanuel Emegha and Danny Welbeck are the options to start up front if he is not available."},
+      {type:"paragraph",text:"Reece James is still out after knee surgery. His return is now expected in mid-January."}
+    ]
+  },
+  {
+    cat:"News",cc:"",init:"EW",
+    h:"Est\u00eav\u00e3o saves Xabi\u2019s job?",
+    p:"Chelsea were losing to Crystal Palace until the 94th minute. Levi Colwill equalised, then Est\u00eav\u00e3o came off the bench to win it in stoppage time and end a three-game losing run.",
+    src:"Sky Sports",when:"2 Dec",
+    url:"https://www.skysports.com/football/chelsea-vs-crystal-palace/report/559567",
+    slug:"estevao-saves-xabis-job",date:"2026-12-02",
+    /* Agency photo, reused from the Forest story. The caption says where it was
+       taken: it is from the previous week, not this match. */
+    photo:"images/players/xabi-alonso-forest.jpg",
+    photoSrc:"https://www.forbes.com/sites/grahamruthven/2026/11/29/how-much-pressure-is-xabi-alonso-under-as-chelsea-manager/",
+    photoSrcLabel:"Forbes",
+    photoBy:"Getty Images",
+    photoCaption:"Xabi Alonso pictured after the defeat at Nottingham Forest the week before, with his position under question.",
+    photoAttribution:true,photoPos:"center 30%",heroPosition:"center 30%",
+    body:[
+      {type:"paragraph",text:"Jean-Philippe Mateta put Crystal Palace ahead in the 49th minute at Stamford Bridge. Chelsea were heading for a fourth straight league defeat."},
+      {type:"paragraph",text:"Levi Colwill equalised in the 94th minute. Est\u00eav\u00e3o, on as a substitute, then ran down the right and finished past Dean Henderson in the sixth minute of stoppage time to win it 2-1."},
+      {type:"paragraph",text:"It ended a run of three league defeats. Chelsea are eighth. The attendance was 39,270."},
+      {type:"heading",text:"The mood before the goals"},
+      {type:"paragraph",text:"Some supporters were leaving during stoppage time and directed criticism at Alonso on the way out. Chelsea had lost to Leeds and Nottingham Forest in the previous two league games, and Alonso had lost six of his 12 league matches in charge before this one."},
+      {type:"paragraph",text:"Alonso said afterwards: \u201cThe moment was important and needed for everyone. It was a great explosion and great to release this feeling that we had inside everyone.\u201d"},
+      {type:"paragraph",text:"Emegha had a chance in the 42nd minute but Henderson saved it."}
+    ]
+  },
+  {
     cat:"News",cc:"",init:"XA",
     h:"Board backs Alonso after three straight defeats",
     p:"Chelsea's board remains committed to Xabi Alonso after three consecutive league defeats. He has lost six of his 12 league games in charge.",
@@ -2414,12 +2460,12 @@ renderTransferHistory();
    A row with no `score` has not been played yet. Scores are written home-first, and `res` is the
    result from Chelsea's point of view. */
 var fixtures=[
-  {comp:"Premier League",teams:"Chelsea vs Crystal Palace",when:"Wed 2 Dec - 7:30pm"},
   {comp:"Premier League",teams:"Chelsea vs Liverpool",when:"Sat 5 Dec - 12:30pm"},
   {comp:"Premier League",teams:"Manchester City vs Chelsea",when:"Sat 12 Dec - 5:30pm"},
   {comp:"Premier League",teams:"Chelsea vs Aston Villa",when:"Mon 21 Dec - 8:00pm"},
   {comp:"Premier League",teams:"Coventry City vs Chelsea",when:"Sun 27 Dec - 2:00pm"},
   {comp:"Premier League",teams:"Ipswich Town vs Chelsea",when:"Wed 30 Dec - 8:15pm"},
+  {comp:"Premier League",teams:"Chelsea vs Crystal Palace",when:"2 Dec",score:"2-1",res:"w"},
   {comp:"Premier League",teams:"Nottingham Forest vs Chelsea",when:"27 Nov",score:"3-2",res:"l"},
   {comp:"Premier League",teams:"Chelsea vs Leeds United",when:"21 Nov",score:"1-4",res:"l"},
   {comp:"Premier League",teams:"Sunderland vs Chelsea",when:"8 Nov",score:"1-0",res:"l"},
